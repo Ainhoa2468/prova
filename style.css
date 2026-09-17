@@ -1,1 +1,74 @@
 
+* {
+    /* azzerare le regole che si impostano in automatico */
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+img {
+    display: inline-block;
+    max-width: 100%;
+}
+
+@font-face {
+    font-family: "Mona Sans";
+    src: url("assets/fonts/mona-sans.woff2") format("woff2");
+    font-weight: 200 900;
+    font-display: swap;
+    font-feature-settings: "liga" 0;
+}
+
+@font-face {
+    font-family: "Mona Sans Mono";
+    src: url("assets/fonts/mona-sans-mono.woff2") format("woff2");
+    font-weight: 200 900;
+    font-display: swap;
+    font-feature-settings: "liga" 0;
+}
+
+:root
+
+/* serve ha non far ripetere alcune carateristiche */
+    {
+    --font-body: "Mona Sans";
+    /* root = radice   regola globale */
+    --color-black: #000000;
+    --color-white: #FFFFFF;
+    /* var = cambi una sola volta per cambiare dove hai utilizzato quel colore e in cui lo nomini con un nome */
+    --container-width: 1280px;
+    --color-border-muted:#242424;
+    --spacing-64:64px;
+}
+
+body {
+
+    font-family: var(--font-body);
+    color: var(--color-white)
+}
+
+.hero {
+    background: var(--color-black);
+    /* variabili specifiche */
+    color: var(--color-white);
+    text-align: center;
+
+}
+
+.hero-content {
+    /* max-width: 1280px;   /* per renderla più responsive */
+    padding: 64px;
+    
+}
+
+
+
+.container {
+    max-width: var(--container-width);
+    margin-left: auto;
+    margin-right: auto;
+   
+    /* sposti img in mezzo in un diverso modo */
+ border-left: 1px solid var(--color-border-muted);
+ border-right: 1px solid var(--color-border-muted) ;
+}
