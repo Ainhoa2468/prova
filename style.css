@@ -1,4 +1,3 @@
-
 * {
     /* azzerare le regole che si impostano in automatico */
     box-sizing: border-box;
@@ -162,9 +161,22 @@ a {
 }
 
 .grid {
-  
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 48px;
+    border-top: 1px solid var(--color-border-muted);
+    border-bottom: 1px solid var(--color-border-muted);
+
+
 }
 
 .item {
+    padding-bottom: 50px;
+    padding-top: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
 
 }
