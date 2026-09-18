@@ -63,7 +63,7 @@ body {
     /* rederizzare i font e renderli giusti */
 }
 
-.hero {
+.all {
     --hero-text-max-width: 600;
     --hero-content-gap: 1em;
     background: var(--color-black);
@@ -226,9 +226,10 @@ a {
     text-align: left;
     border-top: 1px solid var(--color-border-muted);
     border-bottom: 1px solid var(--color-border-muted);
-    
 
 }
+
+
 
 .img-box {
 
@@ -237,4 +238,16 @@ a {
     height: 349px;
     aspect-ratio: 697/348;
     justify-content: flex-end;
+
+
+}
+
+.box {
+    display: flex;
+
+    flex-direction: column;
+
+    padding: 20px;
+
+
 }
