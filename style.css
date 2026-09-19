@@ -198,8 +198,10 @@ body {
     flex: 1 1 min(300px, 100%);
     /* 3 per riga su desktop, 1 per riga se non c'è spazio */
     padding: 64px;
-    border-left: 1px solid var(--color-border-muted);
+
     border-right: 1px solid var(--color-border-muted);
+
+    border-bottom: 1px solid var(--color-border-muted);
 }
 
 .icon {}
@@ -215,6 +217,14 @@ body {
 
 }
 
+
+.img-box {
+
+ width: 600px;
+
+ object-fit: contain;
+ overflow: hidden;
+}
 
 
 
@@ -232,5 +242,11 @@ body {
 
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-     border-top: 1px solid var(--color-border-muted);
+    border-top: 1px solid var(--color-border-muted);
+}
+
+.livels-topics {
+    display: flex;
+    gap: 100px;
+    flex-direction: column;
 }
