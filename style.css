@@ -272,38 +272,48 @@ body {
 }
 
 .box-riflessione {
-  
-  display: flex;
-  flex-wrap: wrap;
-  flex-direction: row; /* affiancati quando c'è spazio */
-  gap: 36px;
-  width: 100%;
-  max-width: 1176px;
-  padding-inline: 20px;
-  padding-block: 40px;
-  margin-left: 20px; /* centra il blocco, come .container */
-  margin-right: 20px;
-  justify-content: space-around;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 400px);
+    justify-content: center;
+    padding: 60px;
+    text-align: start;
+    gap: 100px;
+    align-items: end;
+
+
+
 }
 
 
 
 .riflessione {
-    align-items: flex-start;
 
-    flex-direction: column;
-    min-width: 0;
     display: flex;
-    text-align: left;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+
+
+
+
 
 }
 
 .utente {
-    align-items: flex-start;
 
-    flex-direction: column;
-    min-width: 0;
+   
     display: flex;
-    text-align: left;
+    flex-direction: column;
+  
 
+    text-align: left;
+    gap: 8px;
+        justify-content: flex-end;
+        padding-top: 20px;
+    /* spazio tra strong e p */
+}
+
+.utente {
+    border-top: 1px solid var(--color-border-muted);
 }
