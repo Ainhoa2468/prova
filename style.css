@@ -42,7 +42,7 @@ img {
     /* var = cambi una sola volta per cambiare dove hai utilizzato quel colore e in cui lo nomini con un nome */
     --container-width: 1280px;
     --color-border-muted: #242424;
-    --color-grey: #D2D9D4;
+    --color-grey: #1F1F1F;
     --spacing-64: 64px;
     --color-green: #08872B;
     --border-radius: 6px;
@@ -53,7 +53,8 @@ img {
     --text-200-line-height: 1.5;
     --color-grey2: #D2D9D4;
     --color-celeste: #c2edff;
-
+    --border-color: #2C2C2C;
+    --color-focus: var(--color-white)
 }
 
 body {
@@ -64,7 +65,7 @@ body {
     /* rederizzare i font e renderli giusti */
 }
 
-.all {
+.section-dark {
     --hero-text-max-width: 600;
     --hero-content-gap: 1em;
     background: var(--color-black);
@@ -99,11 +100,39 @@ body {
 
 }
 
-.color-botton {
-    all: unset;
-    padding: 10px 20px 10px 20px;
-    background: var(--color-green);
+.button {
+    text-decoration: none;
+    color: inherit;
+    text-align: center;
+    font-weight: medium;
+    font-family: var(--font-body);
+    padding: 0.6em 1.25em;
     border-radius: var(--border-radius);
+    letter-spacing: 0.16px;
+
+}
+
+.button-primary {
+    background-color: var(--color-green);
+
+
+}
+
+.button-secondary {
+    background-color: var(--color-grey);
+
+
+    border: 1px solid var(--border-color);
+}
+
+.button-primary:hover {
+    background-color: color-mix(in srgb, var(--color-green), #000 16%);
+
+}
+
+.button-sencodary:hover {
+
+    background-color: color-mix(in srgb, var(--color-grey), #fff 6%);
 }
 
 .eyebrow {
@@ -132,6 +161,12 @@ body {
     line-height: var(--heading-1-line-height);
 }
 
+@media(max-width: 640px) {
+    :root {
+        --heading-1-font-size: 36px;
+    }
+}
+
 
 
 .text-size-200 {
@@ -143,6 +178,10 @@ body {
     max-width: var(--hero-text-max-width);
 }
 
+.button:focus-visible {
+    outline: 2px solid var(--color-focus);
+}
+
 .button-group {
     display: flex;
     justify-content: center;
@@ -151,17 +190,13 @@ body {
     margin-top: 1em;
 }
 
-.secondary-button {
-    background: var(--color-grey);
 
-    color: var(--color-black);
-}
 
-.hero-imge {
+.hero-image {
     margin-top: calc(40px - var(--hero-content-gap));
 }
 
-.group-divide {
+.meta-bar {
     display: grid;
     grid-template-columns: repeat(auto-fit, 300px);
     justify-content: center;
@@ -170,7 +205,7 @@ body {
     border-bottom: 1px solid var(--color-border-muted);
 }
 
-.item {
+.meta-item {
     padding-top: 50px;
     padding-bottom: 50px;
     padding-left: 100px;
@@ -182,19 +217,14 @@ body {
 
 }
 
+.topics-preview {
 
-
-.concept {}
-
-.group-topics {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    border-right: 1px solid var(--color-border-muted);
-    border-left: 1px solid var(--color-border-muted);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    border-top: 1px solid var(--color-border-muted);
 }
 
-.item-big {
+.topics-preview-item {
 
     flex: 1 1 min(300px, 100%);
     /* 3 per riga su desktop, 1 per riga se non c'è spazio */
@@ -205,9 +235,13 @@ body {
     border-bottom: 1px solid var(--color-border-muted);
 }
 
-.icon {}
+.topics-section {
+    display: flex;
+    gap: 100px;
+    flex-direction: column;
+}
 
-.box-img {
+.topic-block {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -219,7 +253,7 @@ body {
 }
 
 
-.img-box {
+.topic-block-image {
 
     width: 600px;
 
@@ -229,7 +263,7 @@ body {
 
 
 
-.box {
+.topic-block-content {
     display: flex;
 
     flex-direction: column;
@@ -237,19 +271,6 @@ body {
     padding: 40px 20px 20px 20px;
 
     gap: 16px;
-}
-
-.group-divide2 {
-
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    border-top: 1px solid var(--color-border-muted);
-}
-
-.livels-topics {
-    display: flex;
-    gap: 100px;
-    flex-direction: column;
 }
 
 .chevron {
@@ -260,7 +281,7 @@ body {
     transform: translateY(1px);
 }
 
-.button-linear {
+.link-explore {
     all: unset;
     display: flex;
     align-items: center;
@@ -271,7 +292,7 @@ body {
     line-height: 1;
 }
 
-.box-riflessione {
+.reflection-section {
 
     display: grid;
     grid-template-columns: repeat(auto-fit, 400px);
@@ -287,33 +308,40 @@ body {
 
 
 
-.riflessione {
+.reflection-quote {
 
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 8px;
 
-
-
-
-
 }
 
-.utente {
+.reflection-author {
 
-   
     display: flex;
     flex-direction: column;
-  
 
     text-align: left;
     gap: 8px;
-        justify-content: flex-end;
-        padding-top: 20px;
+    justify-content: flex-end;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border-muted);
     /* spazio tra strong e p */
 }
 
-.utente {
-    border-top: 1px solid var(--color-border-muted);
+.virgolette {}
+
+.see-more {
+    font-size: small;
+    display: flex;
+    flex-direction: column;
+    padding: 96px;
+    gap: var(--hero-content-gap);
+
+}
+
+.all-seemore {
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
 }
