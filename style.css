@@ -259,6 +259,9 @@ body {
 
     object-fit: contain;
     overflow: hidden;
+  
+  
+
 }
 
 
@@ -268,9 +271,11 @@ body {
 
     flex-direction: column;
 
-    padding: 40px 20px 20px 20px;
-
+    padding: 140px 64px 140px 112px;
+   
     gap: 16px;
+
+
 }
 
 .chevron {
@@ -301,6 +306,7 @@ body {
     text-align: start;
     gap: 100px;
     align-items: end;
+     border-bottom: 1px solid var(--color-border-muted);
 
 
 
@@ -328,6 +334,7 @@ body {
     padding-top: 20px;
     border-top: 1px solid var(--color-border-muted);
     /* spazio tra strong e p */
+   
 }
 
 .virgolette {}
