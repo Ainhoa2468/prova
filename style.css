@@ -1,3 +1,8 @@
+@media(max-width: 640px) {
+    :root {
+        --heading-1-font-size: 36px;
+    }
+}
 * {
     /* azzerare le regole che si impostano in automatico */
     box-sizing: border-box;
@@ -51,9 +56,7 @@ img {
     --eyebrow-font-size: 14px;
     --text-200-font-size: 16px;
     --text-200-line-height: 1.5;
-    --color-grey2: #D2D9D4;
     --color-celeste: #c2edff;
-    --border-color: #2C2C2C;
     --color-focus: var(--color-white)
 }
 
@@ -66,7 +69,7 @@ body {
 }
 
 .section-dark {
-    --hero-text-max-width: 600;
+    --hero-text-max-width: 600px;
     --hero-content-gap: 1em;
     background: var(--color-black);
     /* variabili specifiche */
@@ -122,7 +125,7 @@ body {
     background-color: var(--color-grey);
 
 
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--color-border-muted);
 }
 
 .button-primary:hover {
@@ -130,13 +133,14 @@ body {
 
 }
 
-.button-sencodary:hover {
+.button-secondary:hover {
 
     background-color: color-mix(in srgb, var(--color-grey), #fff 6%);
 }
 
 .eyebrow {
     font-family: var(--font-mono);
+    font-size: var(--eyebrow-font-size);
     text-transform: uppercase;
     /* capitalsize */
     letter-spacing: 1px;
@@ -175,7 +179,7 @@ body {
 }
 
 .hero-text {
-    max-width: var(--hero-text-max-width);
+    
 }
 
 .button:focus-visible {
@@ -228,7 +232,7 @@ body {
 
     flex: 1 1 min(300px, 100%);
     /* 3 per riga su desktop, 1 per riga se non c'è spazio */
-    padding: 64px;
+    padding: var(--spacing-64);
 
     border-right: 1px solid var(--color-border-muted);
 
@@ -271,7 +275,7 @@ body {
 
     flex-direction: column;
 
-    padding: 140px 64px 140px 112px;
+    padding: 140px var(--spacing-64) 140px 112px;
    
     gap: 16px;
 
@@ -307,6 +311,8 @@ body {
     gap: 100px;
     align-items: end;
      border-bottom: 1px solid var(--color-border-muted);
+     border-bottom: 1px solid var(--color-border-muted);
+
 
 
 
@@ -319,7 +325,7 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 8px;
+    gap: 10px;
 
 }
 
@@ -349,6 +355,6 @@ body {
 }
 
 .all-seemore {
-    border-top: 1px solid var(--border-color);
-    border-bottom: 1px solid var(--border-color);
+    border-top: 1px solid var(--color-border-muted);
+    border-bottom: 1px solid var(--color-border-muted);
 }
