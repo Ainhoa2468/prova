@@ -1,8 +1,19 @@
 @media(max-width: 640px) {
     :root {
         --heading-1-font-size: 36px;
+
+    }
+
+    .topic-block-image {
+        order: -1;
+    }
+
+    .topic-block-content {
+        margin-bottom: 40px;
+        padding-left: 40px;
     }
 }
+
 * {
     /* azzerare le regole che si impostano in automatico */
     box-sizing: border-box;
@@ -178,9 +189,7 @@ body {
     line-height: var(--text-200-line-height);
 }
 
-.hero-text {
-    
-}
+.hero-text {}
 
 .button:focus-visible {
     outline: 2px solid var(--color-focus);
@@ -246,25 +255,31 @@ body {
 }
 
 .topic-block {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    justify-content: center;
-    text-align: left;
-    border-top: 1px solid var(--color-border-muted);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    /*grid-template-columns: 1fr 1fr; */
+
+
     border-bottom: 1px solid var(--color-border-muted);
+
+    text-align: left;
+
 
 }
 
+.all-topics {
+    display: inline;
+    gap: 20px;
+}
 
 .topic-block-image {
 
-    width: 600px;
+
 
     object-fit: contain;
     overflow: hidden;
-  
-  
+
+
 
 }
 
@@ -274,13 +289,23 @@ body {
     display: flex;
 
     flex-direction: column;
+    justify-content: center;
 
-    padding: 140px var(--spacing-64) 140px 112px;
-   
+    max-width: 388px;
+    margin-left: auto;
+    margin-right: 64px;
+    width: 100%;
+    margin-top: 64px;
+
+
+
     gap: 16px;
 
 
 }
+
+
+
 
 .chevron {
     width: 16px;
@@ -304,14 +329,15 @@ body {
 .reflection-section {
 
     display: grid;
-    grid-template-columns: repeat(auto-fit, 400px);
-    justify-content: center;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
     padding: 60px;
     text-align: start;
-    gap: 100px;
-    align-items: end;
-     border-bottom: 1px solid var(--color-border-muted);
-     border-bottom: 1px solid var(--color-border-muted);
+    gap: 90px;
+    align-items: center;
+
+    border-bottom: 1px solid var(--color-border-muted);
+    border-top: 1px solid var(--color-border-muted);
 
 
 
@@ -324,8 +350,10 @@ body {
 
     display: flex;
     flex-direction: column;
-    justify-content: center;
+
     gap: 10px;
+    margin-left: 40px;
+    margin-right: auto;
 
 }
 
@@ -340,7 +368,10 @@ body {
     padding-top: 20px;
     border-top: 1px solid var(--color-border-muted);
     /* spazio tra strong e p */
-   
+
+    margin-left: 40px;
+    margin-right: auto;
+
 }
 
 .virgolette {}
@@ -355,6 +386,11 @@ body {
 }
 
 .all-seemore {
+    border-top: 1px solid var(--color-border-muted);
+    border-bottom: 1px solid var(--color-border-muted);
+}
+
+.linee {
     border-top: 1px solid var(--color-border-muted);
     border-bottom: 1px solid var(--color-border-muted);
 }
