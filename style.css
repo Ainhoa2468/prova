@@ -63,7 +63,7 @@ img {
     --color-green: #08872B;
     --border-radius: 6px;
     --heading-1-font-size: 56px;
-    --heading-1-line-height: 1.1;
+    --heading-1-line-height: 1.1em;
     --eyebrow-font-size: 14px;
     --text-200-font-size: 16px;
     --text-200-line-height: 1.5;
@@ -83,6 +83,11 @@ img {
     --layer-skip-link: 100;
     --color-button-primary-bg: #08872B;
     --radius-control: 0.375em;
+    --spacing-36: 3em;
+    --heading-4: 2.125em ;
+    --text-26:1.6em ;
+    --icon-size: 1.25em ;
+    --icon-color: rgba(235, 249, 244, 1);
 }
 
 body {
@@ -275,7 +280,8 @@ body {
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     border-bottom: 1px solid var(--color-border-muted);
     text-align: left;
-    padding: 40px 0; /* aggiunto */
+    padding: 40px 0;
+    /* aggiunto */
     gap: 24px;
 
 
@@ -730,7 +736,7 @@ body {
 }
 
 /* Su desktop JS rimuove popover e gli elementi si dispongono in linea */
-@media (min-width: 63.25rem) {
+@media (min-width: 1000px) {
     .navigation {
         --navigation-inline-list-padding: 0 0 0 1em;
         --navigation-inline-link-padding: 0 0.25em;
@@ -791,6 +797,7 @@ body {
 }
 
 /* Destinazioni provvisorie dei link, da completare/sostituire in base al vostro case study */
+/*
 .chapters {
     --chapters-padding: 2em 1.5em;
     --chapters-section-min-height: 65vh;
@@ -801,6 +808,7 @@ body {
     background: var(--color-black);
     line-height: var(--text-200-line-height);
 }
+*/
 
 .chapters section {
     min-height: var(--chapters-section-min-height);
@@ -836,4 +844,42 @@ body {
     transform: none;
     outline: var(--focus-outline-width) solid var(--color-focus);
     outline-offset: var(--focus-outline-offset);
+}
+
+.case-study-intro {
+    max-width: var(--container-width);
+    margin-left: auto;
+    margin-right: auto;
+    border-left: 1px solid var(--color-border-muted);
+    border-right: 1px solid var(--color-border-muted);
+    display: flex;
+}
+.heading-size-4{
+text-wrap: balance;
+font-size: var(--heading-4);
+}
+.text-size-350{
+
+}
+.color-muted{
+
+}
+.border-inline{
+
+}
+.border-block{
+
+}
+.border-top{
+
+}
+.icon{
+
+}
+.theme-light {
+    --color-muted: /* valore da Figma */;
+    --color-border-muted: /* ... */;
+    --color-cursor: /* ... */;
+    color: var( --color-white);
+    background: var(--color-black );
 }
