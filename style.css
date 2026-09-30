@@ -22,7 +22,7 @@
 
         grid-template-columns: 1fr;
         gap: 0;
-       
+
     }
 
 }
@@ -81,19 +81,17 @@ img {
     --text-200-font-size: 16px;
     --text-200-line-height: 1.5;
     --color-celeste: #c2edff;
-    --color-focus: var(--color-white);
+    --color-focus: #3094ff;
     --animation-1-font-size: 34px;
     --layer-navigation: 90;
     --layer-skip-link: 100;
     --text-100-font-size: 0.875em;
     --font-weight-medium: 500;
+    --font-weight-semibold: 600;
     --radius-pill: 100em;
     --border-width: 1px;
-    --color-focus: #3094ff;
     --focus-outline-width: 0.25em;
     --focus-outline-offset: 0.125em;
-    --layer-navigation: 90;
-    --layer-skip-link: 100;
     --color-button-primary-bg: #08872B;
     --radius-control: 0.375em;
     --spacing-36: 3em;
@@ -101,6 +99,8 @@ img {
     --text-26: 1.6em;
     --icon-size: 1.25em;
     --icon-color: rgba(235, 249, 244, 1);
+    --color-muted: #9198a1;
+    --color-cursor: #5FED83;
 }
 
 body {
@@ -810,20 +810,6 @@ body {
     }
 }
 
-/* Destinazioni provvisorie dei link, da completare/sostituire in base al vostro case study */
-/*
-.chapters {
-    --chapters-padding: 2em 1.5em;
-    --chapters-section-min-height: 65vh;
-    --chapters-section-padding-top: 2em;
-
-    padding: var(--chapters-padding);
-    color: var(--color-white);
-    background: var(--color-black);
-    line-height: var(--text-200-line-height);
-}
-*/
-
 .chapters section {
     min-height: var(--chapters-section-min-height);
     padding-top: var(--chapters-section-padding-top);
@@ -876,7 +862,9 @@ body {
 
 .text-size-350 {}
 
-.color-muted {}
+.color-muted {
+    color: var(--color-muted);
+}
 
 .border-inline {}
 
@@ -895,30 +883,28 @@ body {
 }
 
 .theme-light {
-    --color-muted:
-        /* valore da Figma */
-    ;
-    --color-border-muted:
-        /* ... */
-    ;
-    --color-cursor:
-        /* ... */
-    ;
     color: var(--color-white);
     background: var(--color-black);
 }
 
+/* --- Componente breakdownTabs --- */
+
+/* Le immagini seguono is-image-active: resta sempre visibile l'ultima voce
+   su cui si è cliccato, anche dopo averla richiusa */
 .breakdownTabs-visual {
     display: none;
 }
 
-.breakdownTabs:has(#breakdownTabs-item-study.is-selected) .breakdownTabs-visual-study {
+.breakdownTabs:has(#breakdownTabs-item-study.is-image-active) .breakdownTabs-visual-study {
     display: block;
-
 }
 
-.breakdownTabs-item:focus-visible(.breakdownTabs-button:focus-visible) {
-    outline: none
+.breakdownTabs:has(#breakdownTabs-item-layout.is-image-active) .breakdownTabs-visual-layout {
+    display: block;
+}
+
+.breakdownTabs:has(#breakdownTabs-item-check.is-image-active) .breakdownTabs-visual-check {
+    display: block;
 }
 
 .breakdownTabs-button {
@@ -932,30 +918,24 @@ body {
     align-items: flex-start;
     gap: 20px;
     padding: 12px;
-    ;
 }
 
 .breakdownTabs-title {
-
     display: flex;
     justify-content: space-between;
     align-items: center;
     width: 100%;
-
-
 }
 
 .breakdownTabs {
     --breakdownTabs-button-padding: 1em 0;
     --breakdownTabs-button-gap: 1.5em;
     --breakdownTabs-text-offset: 0.5em;
-
 }
 
 .breakdownTabs-button {
     padding: var(--breakdownTabs-button-padding);
     gap: var(--breakdownTabs-button-gap);
-   
 }
 
 .breakdownTabs-text {
@@ -966,7 +946,6 @@ body {
     position: relative;
     border-bottom: var(--border-width) solid var(--color-border-muted);
     margin-left: 10px;
-  
 }
 
 .breakdownTabs-item::before {
@@ -979,6 +958,7 @@ body {
     background: var(--color-border-muted);
     transform-origin: top;
     pointer-events: none;
+    transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .breakdownTabs-item.is-selected::before {
@@ -986,47 +966,62 @@ body {
     transform: scaleY(3);
 }
 
+/* Hover sulle linee: solo con un mouse vero, e solo sulle voci non selezionate */
+@media (hover: hover) and (pointer: fine) {
+    .breakdownTabs-item:not(.is-selected):hover::before {
+        background: var(--color-button-primary-bg);
+        transform: scaleY(3);
+    }
+}
+
 .breakdownTabs-ready .breakdownTabs-item:not(.is-selected) .breakdownTabs-text {
     display: none;
 }
 
-
-
 .breakdownTabs-list {
     list-style: none;
     text-align: left;
-    list-style-type: none;
     margin: 0;
     padding: 0;
     gap: 20px;
-    text-align: left;
     margin-top: 60px;
-
 }
 
 .breakdownTabs-toggle {
     display: none;
+    transition: transform 0.2s ease;
 }
 
 .breakdownTabs-ready .breakdownTabs-toggle {
     display: block;
 }
 
+/* Freccia che ruota quando la voce è selezionata */
+.breakdownTabs-item.is-selected .breakdownTabs-toggle {
+    transform: rotate(180deg);
+}
+
+/* Focus visibile sull'intera voce, non solo sul pulsante */
+.breakdownTabs-button:focus-visible {
+    outline: none;
+}
+
+.breakdownTabs-item:has(.breakdownTabs-button:focus-visible) {
+    outline: var(--focus-outline-width) solid var(--color-focus);
+    outline-offset: var(--focus-outline-offset);
+}
+
 @media (min-width: 1000px) {
     .breakdownTabs-ready .breakdownTabs-item:not(.is-selected) .breakdownTabs-text {
         display: block;
-       
     }
 
     .breakdownTabs-ready .breakdownTabs-toggle {
         display: none;
-
     }
 
     .breakdownTabs-item {
         border-bottom: none;
-       
-
     }
 
     .breakdownTabs-list {
@@ -1034,12 +1029,10 @@ body {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 20px;
     }
-
 }
 
 .breakdownTabs-button::after {
     content: "";
     position: absolute;
     inset: 0;
-
 }

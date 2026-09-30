@@ -61,9 +61,35 @@ desktopMedia.addEventListener('change', function () {
 });
 
 
-const tabs = document.querySelector('.breakdownTabs');
-const items = document.querySelectorAll('.breakdownTabs-item');
-const buttons = document.querySelectorAll('.breakdownTabs-button')
+// --- Componente breakdownTabs ---
 
-tabs.classList.add('breakdownTabs-ready');
+const breakdownTabs = document.querySelector('.breakdownTabs');
+const voci = document.querySelectorAll('.breakdownTabs-item');
+const pulsanti = document.querySelectorAll('.breakdownTabs-button');
 
+breakdownTabs.classList.add('breakdownTabs-ready');
+
+function selezionaVoce(posizione) {
+    const eraGiaAperta = voci[posizione].classList.contains('is-selected');
+
+    // Apri/chiudi l'accordion: al massimo una voce ha is-selected
+    for (let i = 0; i < voci.length; i++) {
+        voci[i].classList.remove('is-selected');
+    }
+    if (!eraGiaAperta) {
+        voci[posizione].classList.add('is-selected');
+    }
+
+    // L'immagine segue sempre l'ultima voce cliccata, anche se poi la chiudi:
+    // is-image-active non viene mai tolta del tutto, solo spostata
+    for (let i = 0; i < voci.length; i++) {
+        voci[i].classList.remove('is-image-active');
+    }
+    voci[posizione].classList.add('is-image-active');
+}
+
+for (let i = 0; i < pulsanti.length; i++) {
+    pulsanti[i].addEventListener('click', function () {
+        selezionaVoce(i);
+    });
+}
