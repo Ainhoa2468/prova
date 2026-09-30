@@ -59,3 +59,11 @@ desktopMedia.addEventListener('change', function () {
   else if (desktopMedia.matches && focusOnButton) navigationPanel.querySelector('a').focus();
   else if (!desktopMedia.matches && focusInNavigation) navigationButton.focus();
 });
+
+
+const tabs = document.querySelector('.breakdownTabs');
+const items = document.querySelectorAll('.breakdownTabs-item');
+const buttons = document.querySelectorAll('.breakdownTabs-button')
+
+tabs.classList.add('breakdownTabs-ready');
+

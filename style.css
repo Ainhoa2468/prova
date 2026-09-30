@@ -12,6 +12,19 @@
         margin-bottom: 40px;
         padding-left: 40px;
     }
+
+    .breakdownTabs {
+        --breakdownTabs-button-padding: 2em 1.5em;
+        --breakdownTabs-button-gap: 2em;
+    }
+
+    .breakdownTabs-list {
+
+        grid-template-columns: 1fr;
+        gap: 0;
+       
+    }
+
 }
 
 * {
@@ -84,9 +97,9 @@ img {
     --color-button-primary-bg: #08872B;
     --radius-control: 0.375em;
     --spacing-36: 3em;
-    --heading-4: 2.125em ;
-    --text-26:1.6em ;
-    --icon-size: 1.25em ;
+    --heading-4: 2.125em;
+    --text-26: 1.6em;
+    --icon-size: 1.25em;
     --icon-color: rgba(235, 249, 244, 1);
 }
 
@@ -283,6 +296,7 @@ body {
     padding: 40px 0;
     /* aggiunto */
     gap: 24px;
+    align-items: start;
 
 
 }
@@ -854,37 +868,178 @@ body {
     border-right: 1px solid var(--color-border-muted);
     display: flex;
 }
-.heading-size-4{
-text-wrap: balance;
-font-size: var(--heading-4);
+
+.heading-size-4 {
+    text-wrap: balance;
+    font-size: var(--heading-4);
 }
-.text-size-350{
+
+.text-size-350 {}
+
+.color-muted {}
+
+.border-inline {}
+
+.border-block {}
+
+.border-top {}
+
+.icon {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    max-width: none;
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    display: block;
 
 }
-.color-muted{
 
-}
-.border-inline{
-
-}
-.border-block{
-
-}
-.border-top{
-
-}
-.icon{
-
-}
 .theme-light {
-    --color-muted: /* valore da Figma */;
-    --color-border-muted: /* ... */;
-    --color-cursor: /* ... */;
-    color: var( --color-white);
-    background: var(--color-black );
+    --color-muted:
+        /* valore da Figma */
+    ;
+    --color-border-muted:
+        /* ... */
+    ;
+    --color-cursor:
+        /* ... */
+    ;
+    color: var(--color-white);
+    background: var(--color-black);
 }
-.breakdownTabs-visual { display: none; }
+
+.breakdownTabs-visual {
+    display: none;
+}
 
 .breakdownTabs:has(#breakdownTabs-item-study.is-selected) .breakdownTabs-visual-study {
-  display: block;
+    display: block;
+
+}
+
+.breakdownTabs-item:focus-visible(.breakdownTabs-button:focus-visible) {
+    outline: none
+}
+
+.breakdownTabs-button {
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 12px;
+    ;
+}
+
+.breakdownTabs-title {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+
+
+}
+
+.breakdownTabs {
+    --breakdownTabs-button-padding: 1em 0;
+    --breakdownTabs-button-gap: 1.5em;
+    --breakdownTabs-text-offset: 0.5em;
+
+}
+
+.breakdownTabs-button {
+    padding: var(--breakdownTabs-button-padding);
+    gap: var(--breakdownTabs-button-gap);
+   
+}
+
+.breakdownTabs-text {
+    padding-block-start: var(--breakdownTabs-text-offset);
+}
+
+.breakdownTabs-item {
+    position: relative;
+    border-bottom: var(--border-width) solid var(--color-border-muted);
+    margin-left: 10px;
+  
+}
+
+.breakdownTabs-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--border-width);
+    background: var(--color-border-muted);
+    transform-origin: top;
+    pointer-events: none;
+}
+
+.breakdownTabs-item.is-selected::before {
+    background: var(--color-button-primary-bg);
+    transform: scaleY(3);
+}
+
+.breakdownTabs-ready .breakdownTabs-item:not(.is-selected) .breakdownTabs-text {
+    display: none;
+}
+
+
+
+.breakdownTabs-list {
+    list-style: none;
+    text-align: left;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    gap: 20px;
+    text-align: left;
+    margin-top: 60px;
+
+}
+
+.breakdownTabs-toggle {
+    display: none;
+}
+
+.breakdownTabs-ready .breakdownTabs-toggle {
+    display: block;
+}
+
+@media (min-width: 1000px) {
+    .breakdownTabs-ready .breakdownTabs-item:not(.is-selected) .breakdownTabs-text {
+        display: block;
+       
+    }
+
+    .breakdownTabs-ready .breakdownTabs-toggle {
+        display: none;
+
+    }
+
+    .breakdownTabs-item {
+        border-bottom: none;
+       
+
+    }
+
+    .breakdownTabs-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+}
+
+.breakdownTabs-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
 }
