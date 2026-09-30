@@ -883,3 +883,8 @@ font-size: var(--heading-4);
     color: var( --color-white);
     background: var(--color-black );
 }
+.breakdownTabs-visual { display: none; }
+
+.breakdownTabs:has(#breakdownTabs-item-study.is-selected) .breakdownTabs-visual-study {
+  display: block;
+}
