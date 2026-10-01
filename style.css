@@ -940,6 +940,7 @@ body {
 
 .breakdownTabs-text {
     padding-block-start: var(--breakdownTabs-text-offset);
+    margin-bottom: 20px;
 }
 
 .breakdownTabs-item {
