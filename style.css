@@ -1037,3 +1037,14 @@ body {
     position: absolute;
     inset: 0;
 }
+
+.footer-logo {
+    height: 32px;
+    width: 32px;
+}
+
+.icon-arrow {
+    height: 16px;
+    width: 16px;
+
+}
