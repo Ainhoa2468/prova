@@ -1048,3 +1048,12 @@ body {
     width: 16px;
 
 }
+.section-footer{
+    display: flex;
+    flex-direction: column;
+    
+}
+.prima-parte{
+      display: flex;
+      justify-content:space-around;
+}
