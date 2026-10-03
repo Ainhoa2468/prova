@@ -1047,13 +1047,41 @@ body {
     height: 16px;
     width: 16px;
 
+
 }
-.section-footer{
+
+.section-footer {
     display: flex;
+
+    justify-content: space-around;
     flex-direction: column;
-    
+
 }
-.prima-parte{
-      display: flex;
-      justify-content:space-around;
+
+
+
+.prima-parte {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: center;
+    grid-auto-flow: row;
+    padding-right: 246px;
+    padding-left: 246px;
+    padding-top: 96px;
+      padding-bottom: 6rem;
+    gap: 30px;
+}
+
+.name-year {
+    text-align: left;
+}
+
+.icon-button {
+    display: flex;
+}
+
+.footer-all {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
 }
