@@ -1,19 +1,20 @@
 <!DOCTYPE html>
-<html lang='en'>
+<html lang="en">
 
 <head>
-    <meta charset='utf-8'>
-    <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <title> ✨ Prova pratica - Ainhoa ✨</title>
-    <link rel='stylesheet' href='style.css'>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>✨ Prova pratica - Ainhoa ✨</title>
+    <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
-
 </head>
 
 <body>
+
+    <!-- ===== NAVIGAZIONE ===== -->
     <header>
         <a class="skip-link" href="#top">Vai al contenuto</a>
-        <header class="navigation">
+        <div class="navigation">
             <div class="navigation-content">
                 <div class="navigation-brand">
                     <a class="navigation-logo" href="https://github.com/education" aria-label="GitHub Education">
@@ -43,38 +44,43 @@
                     </nav>
                 </div>
             </div>
-        </header>
+        </div>
     </header>
-    <main>
+
+    <main id="top" tabindex="-1">
         <section class="section-dark">
+
+            <!-- ===== HERO ===== -->
             <div class="hero-content container">
                 <p class="eyebrow">UX / UI - Ainhoa
                     <svg class="eyebrow-cursor" height="10" viewBox="0 0 8 10" fill="none"
-                        xmlns="http://www.w3.org/2000/svg">
+                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <rect width="8" height="10" fill="#5FED83" />
                     </svg>
                 </p>
                 <h1 class="heading heading-size-1">Find inspiration in everyday details</h1>
                 <p class="hero-text text-size-200">A personal photographic archive that celebrates the quiet beauty
-                    hidden in everyday life, thoughtfully organized into three categories : <strong>Food, Nature, and
-                        Sky</strong>.
-                    Each image captures small details, fleeting moments, and familiar scenes worth remembering.</p>
+                    hidden in everyday life, thoughtfully organized into three categories :
+                    <strong>Food, Nature, and Sky</strong>.
+                    Each image captures small details, fleeting moments, and familiar scenes worth remembering.
+                </p>
                 <div class="button-group">
-                    <a class="button button-primary" href="#storia">Explore the project </a>
+                    <a class="button button-primary" href="#storia">Explore the project</a>
                     <a class="button button-secondary" href="#elaborati">View prototypes</a>
                 </div>
                 <img class="hero-image" src="assets/images/01 Free Macbook Pro Mockup On Sofa copia.jpg"
                     alt="Screenshot desktop della home">
             </div>
 
+            <!-- ===== META BAR ===== -->
             <div class="meta-bar">
                 <div class="meta-item">
                     <strong>Studente</strong>
-                    <p>Ainhoa </p>
+                    <p>Ainhoa</p>
                 </div>
                 <div class="meta-item">
                     <strong>Corso</strong>
-                    <p> Web Design</p>
+                    <p>Web Design</p>
                 </div>
                 <div class="meta-item">
                     <strong>Modulo</strong>
@@ -86,291 +92,270 @@
                 </div>
             </div>
 
+            <!-- ===== CONCEPT ===== -->
             <div class="hero-content container">
-                <p class="eyebrow" id="concept" href="#concept"> Concept
+                <p class="eyebrow" id="concept">Concept
                     <svg class="eyebrow-cursor" height="10" viewBox="0 0 8 10" fill="none"
-                        xmlns="http://www.w3.org/2000/svg">
+                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <rect width="8" height="10" fill="#5FED83" />
                     </svg>
                 </p>
                 <h2 class="heading heading-size-1">Daily View</h2>
                 <p class="hero-text text-size-200">
-                    Il progetto è un archivio fotografico personale che valorizza i dettagli della vita quotidiana,
-                    spesso inosservati ma capaci di emozionare e raccontare storie. Attraverso la fotografia, invita
-                    l'osservatore a soffermarsi sulla bellezza nascosta nei piccoli particolari. Le immagini sono
-                    organizzate in tre categorie, Food, Nature e Sky, per rendere la navigazione chiara, intuitiva e
-                    coerente. Il sito vuole essere uno spazio di ispirazione, mostrando come questa nasca
-                    dall'osservazione attenta di ciò che ci circonda. L'interfaccia è minimalista ed essenziale, con
-                    un layout pulito e pochi elementi grafici, così da concentrare l'attenzione sulle fotografie,
-                    vero fulcro dell'esperienza visiva.
+                    The project is a personal photographic archive that highlights the details of everyday life,
+                    often unnoticed but capable of moving and telling stories. Through photography, it invites the
+                    observer to dwell on the beauty hidden in small details. The images are organized into three
+                    categories, Food, Nature, and Sky, to make navigation clear, intuitive, and consistent. The site
+                    aims to be a space of inspiration, showing how it arises from careful observation of our
+                    surroundings. The interface is minimalist and essential, with a clean layout and few graphic
+                    elements, so as to focus attention on the photographs, the true fulcrum of the visual experience.
                 </p>
-
-
-
-
-
             </div>
 
             <section class="all-section-topics">
 
+                <!-- ===== TRE CARD CON ICONA ===== -->
                 <div class="topics-preview container">
                     <div class="topics-preview-item">
                         <img src="icons/icona-badge-spunta.png" alt="" class="icon-section">
-                        <h3>Categorie chiare</h3>
-                        <p>Capire il progetto e scegliere come proseguire.</p>
+                        <h3>The idea of the project</h3>
+                        <p>The archive doesn't capture extraordinary moments, but the
+                            <strong>everyday life</strong> most people never notice.
+                            Each photograph invites you to slow down and see the beauty in small things.
+                        </p>
                     </div>
                     <div class="topics-preview-item">
                         <img src="icons/icona-occhio.png" alt="" class="icon-section">
-                        <h3>Il dettaglio che ispira</h3>
-                        <p>Leggere il metodo, i termini e le loro relazioni.</p>
+                        <h3>How it is organized</h3>
+                        <p>Every image belongs to <strong>Food, Nature, or Sky</strong>,
+                            so you always know where you are and what to explore next.</p>
                     </div>
                     <div class="topics-preview-item">
                         <img src="icons/icona-tabella.png" alt="" class="icon-section">
-                        <h3>Design essenziale</h3>
-                        <p>Capire il progetto e scegliere come proseguire.</p>
+                        <h3>Style and design choices</h3>
+                        <p>A <strong>minimalist</strong> layout with few graphic elements,
+                            so the photographs are always the center of attention.</p>
+                        </p>
                     </div>
                 </div>
+
+                <!-- ===== SITEMAP / HIGHLIGHTS / PROTOTYPE ===== -->
                 <section class="all-topics">
 
                     <section class="linee">
-
                         <section class="container topic-block section-dark">
-
-                            <div class="  topic-block-content" href="#sitemap" id="sitemap">
+                            <div class="topic-block-content" id="sitemap">
                                 <h3>Sitemap</h3>
                                 <p>Capire il progetto e scegliere come proseguire.</p>
-                                <a class="button link-explore" href="#">Explore Sitemap <img class="chevron"
-                                        src="icons/chevron-right (1).png" alt=""></a>
+                                <a class="button link-explore" href="#">Explore Sitemap
+                                    <img class="chevron" src="icons/chevron-right (1).png" alt=""></a>
                             </div>
                             <img class="topic-block-image"
                                 src="assets/images/047ea48231bd200748b11a43c0e0e6e723ae79f8.jpeg"
                                 alt="Anteprima sitemap del progetto">
                         </section>
-
                     </section>
 
-                    <section class="linee ">
+                    <section class="linee">
                         <section class="container topic-block section-dark">
-
-                            <div class="topic-block-content" href="#highlights" id="highlights">
+                            <div class="topic-block-content" id="highlights">
                                 <h3>Highlights</h3>
                                 <p>Leggere il metodo, i termini e le loro relazioni.</p>
-                                <a class=" button link-explore" href="#">Explore Highlights<img class="chevron"
-                                        src="icons/chevron-right (1).png" alt=""></a>
+                                <a class="button link-explore" href="#">Explore Highlights
+                                    <img class="chevron" src="icons/chevron-right (1).png" alt=""></a>
                             </div>
                             <img class="topic-block-image"
                                 src="assets/images/047ea48231bd200748b11a43c0e0e6e723ae79f8.jpeg"
                                 alt="Anteprima highlights del progetto">
-
                         </section>
                     </section>
+
                     <section class="linee">
                         <section class="container topic-block section-dark">
-
-                            <div class="topic-block-content" href="#prototype" id="prototype">
+                            <div class="topic-block-content" id="prototype">
                                 <h3>Prototype</h3>
                                 <p>Capire il progetto e scegliere come proseguire.</p>
-                                <a class="button link-explore" href="#">Explore Prototype <img class="chevron"
-                                        src="icons/chevron-right (1).png" alt="chevron-right "></a>
+                                <a class="button link-explore" href="#">Explore Prototype
+                                    <img class="chevron" src="icons/chevron-right (1).png" alt=""></a>
                             </div>
                             <img class="topic-block-image"
                                 src="assets/images/047ea48231bd200748b11a43c0e0e6e723ae79f8.jpeg"
                                 alt="Anteprima prototype del progetto">
-
                         </section>
                     </section>
 
                 </section>
             </section>
 
-
+            <!-- ===== ENTRA NEL PROGETTO ===== -->
             <section class="all-seemore">
                 <div class="see-more">
                     <h4 class="heading heading-size-1">Entra nel progetto</h4>
-                    <p class="">Esplora il design e ritrova nel sito gli elaborati raccontati in questa storia.</p>
+                    <p>Esplora il design e ritrova nel sito gli elaborati raccontati in questa storia.</p>
                     <div class="button-group">
                         <a class="button button-primary" href="#storia">leggi la storia</a>
                         <a class="button button-secondary" href="#elaborati">esplora gli elaborati</a>
-
                     </div>
                 </div>
             </section>
-            <section class="section-assets container">
+
+            <!-- ===== COLORI / TIPOGRAFIA ===== -->
+            <section class="section-assets container" id="assets">
                 <div class="group-assets group-assets-linee">
-                    <p class="eyebrow "> Animation
+                    <p class="eyebrow">Animation
                         <svg class="eyebrow-cursor" height="10" viewBox="0 0 8 10" fill="none"
-                            xmlns="http://www.w3.org/2000/svg">
+                            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                             <rect width="8" height="10" fill="#5FED83" />
                         </svg>
-
                     </p>
                     <p class="title-animation">Colori</p>
-
-                    <img class="assets-image" src="assets/images/047ea48231bd200748b11a43c0e0e6e723ae79f8.jpeg"
-                        alt="Anteprima della tipografia">
-                </div>
-
-                <div class="group-assets">
-                    <p class="eyebrow "> Animation
-                        <svg class="eyebrow-cursor" height="10" viewBox="0 0 8 10" fill="none"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <rect width="8" height="10" fill="#5FED83" />
-                        </svg>
-
-                    </p>
-                    <p class="title-animation">Tipografia</p>
-
                     <img class="assets-image" src="assets/images/047ea48231bd200748b11a43c0e0e6e723ae79f8.jpeg"
                         alt="Anteprima dei colori">
                 </div>
-            </section>
-            <div class=" animation-content container">
-                <div class="scritta-content-animation">
 
-                    <p class="eyebrow "> Animation
+                <div class="group-assets">
+                    <p class="eyebrow">Animation
                         <svg class="eyebrow-cursor" height="10" viewBox="0 0 8 10" fill="none"
-                            xmlns="http://www.w3.org/2000/svg">
+                            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                             <rect width="8" height="10" fill="#5FED83" />
                         </svg>
+                    </p>
+                    <p class="title-animation">Tipografia</p>
+                    <img class="assets-image" src="assets/images/047ea48231bd200748b11a43c0e0e6e723ae79f8.jpeg"
+                        alt="Anteprima della tipografia">
+                </div>
+            </section>
 
+            <!-- ===== ANIMATION ===== -->
+            <div class="animation-content container">
+                <div class="scritta-content-animation">
+                    <p class="eyebrow">Animation
+                        <svg class="eyebrow-cursor" height="10" viewBox="0 0 8 10" fill="none"
+                            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <rect width="8" height="10" fill="#5FED83" />
+                        </svg>
                     </p>
                     <h5 class="title-animation">How I found inspiration and the idea</h5>
-
                     <p class="hero-text text-size-200">Come dare accesso a una scienza complessa? La mia
-                        reinterpretazione didattica di Sentcell parte dai livelli di lettura.Come dare accesso a una
-                        scienza complessa? La mia
-                        reinterpretazione didattica di Sentcell parte dai livelli di lettura.Come dare accesso a una
-                        scienza complessa? La mia
-                        reinterpretazione didattica di Sentcell parte dai livelli di lettura.</p>
+                        reinterpretazione didattica di Sentcell parte dai livelli di lettura. Come dare accesso a una
+                        scienza complessa? La mia reinterpretazione didattica di Sentcell parte dai livelli di
+                        lettura. Come dare accesso a una scienza complessa? La mia reinterpretazione didattica di
+                        Sentcell parte dai livelli di lettura.</p>
                 </div>
-                <img class="" src="assets/images/047ea48231bd200748b11a43c0e0e6e723ae79f8.jpeg"
-                    alt="Anteprima prototype del progetto">
-
+                <img src="assets/images/047ea48231bd200748b11a43c0e0e6e723ae79f8.jpeg"
+                    alt="Anteprima dell'animazione del progetto">
             </div>
 
             <section class="linee">
-                <div class="reflection-section section-dark ">
+
+                <!-- ===== CITAZIONE ===== -->
+                <div class="reflection-section section-dark">
                     <div class="reflection-quote">
                         <img src="icons/virgolette-trasparente.png" alt="" class="icon-virgo" width="56" height="56">
                         <p>GitHub provides us with a platform to amplify the critical needs of forcibly displaced
-                            persons
-                            and attract support from donors, volunteers, and partners, while also tapping into
-                            skills
-                            and
-                            resources of an incredible developer community.</p>
-                        <a class="button link-explore" href="#">Explore Sitemap <img class="chevron"
-                                src="icons/chevron-right (1).png" alt=""></a>
+                            persons and attract support from donors, volunteers, and partners, while also tapping into
+                            skills and resources of an incredible developer community.</p>
+                        <a class="button link-explore" href="#">Explore Sitemap
+                            <img class="chevron" src="icons/chevron-right (1).png" alt=""></a>
                     </div>
                     <div class="reflection-author">
                         <strong>Corso</strong>
                         <p>ITS Web Design e Strategie Digitali</p>
                     </div>
-
-
                 </div>
-                <div class="finish-section container">
 
-                    <div class="eyebrow"> Research
+                <!-- ===== RESEARCH ===== -->
+                <div class="finish-section container">
+                    <div class="eyebrow">Research
                         <svg class="eyebrow-cursor" height="10" viewBox="0 0 8 10" fill="none"
-                            xmlns="http://www.w3.org/2000/svg">
+                            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                             <rect width="8" height="10" fill="#5FED83" />
                         </svg>
                     </div>
                     <h5 class="heading heading-size-4">How I found inspiration and the idea</h5>
                     <p class="hero-text text-size-200">Come dare accesso a una scienza complessa? La mia
                         reinterpretazione didattica di Sentcell parte dai livelli di lettura.</p>
-
-
                 </div>
 
-                <section class="hero-content case-study-intro ">
-
-
-
+                <!-- ===== SCHEDE (accordion su telefono, 3 colonne su desktop) ===== -->
+                <section class="hero-content case-study-intro">
                     <div class="breakdownTabs border-block">
-                        <div class="breakdownTabs-content   border-inline">
-                            <!-- Le tre immagini: il CSS ne mostrerà una sola alla volta -->
+                        <div class="breakdownTabs-content border-inline">
+
+                            <!-- Le tre immagini: il CSS ne mostra una sola alla volta -->
                             <div class="breakdownTabs-visuals">
                                 <img class="breakdownTabs-visual breakdownTabs-visual-study"
                                     src="assets/images/wireframe.jpeg" alt="Anteprima della sitemap del progetto"
                                     width="600" height="400">
-
                                 <img class="breakdownTabs-visual breakdownTabs-visual-layout"
                                     src="assets/images/047ea48231bd200748b11a43c0e0e6e723ae79f8.jpeg"
                                     alt="Anteprima degli highlights del progetto" width="600" height="400">
-
                                 <img class="breakdownTabs-visual breakdownTabs-visual-check"
                                     src="assets/images/codice.jpeg" alt="Anteprima del prototipo" width="600"
                                     height="400">
                             </div>
 
                             <ul class="breakdownTabs-list">
-                                <li class="breakdownTabs-item is-image-active" id="breakdownTabs-item-study">
+                                <li class="breakdownTabs-item is-selected" id="breakdownTabs-item-study">
                                     <button class="breakdownTabs-button" type="button">
-                                        <img class="icon" src="icons/Glyph color.svg"></img>
+                                        <img class="icon" src="icons/Glyph color.svg" alt="">
                                         <span class="breakdownTabs-title">
                                             <span class="text-size-350">Studiare il sistema</span>
-                                            <img class="icon breakdownTabs-toggle" src="icons/triangle-down-24 (1).svg">
-                                            </img>
+                                            <img class="icon breakdownTabs-toggle" src="icons/triangle-down-24 (1).svg"
+                                                alt="">
                                         </span>
                                     </button>
-                                    <p class="breakdownTabs-text"> Sono partito dalla documentazione e dalle pagine
+                                    <p class="breakdownTabs-text">Sono partito dalla documentazione e dalle pagine
                                         GitHub: tipografia, colori, spazi e comportamenti formano un insieme di
                                         decisioni. Ho usato Primer Brand come vocabolario per costruire la mia pagina.
                                     </p>
-
-
                                 </li>
+
                                 <li class="breakdownTabs-item" id="breakdownTabs-item-layout">
                                     <button class="breakdownTabs-button" type="button">
-                                        <img class="icon" src="icons/Glyph color (1).svg"></img>
+                                        <img class="icon" src="icons/Glyph color (1).svg" alt="">
                                         <span class="breakdownTabs-title">
                                             <span class="text-size-350">Studiare il sistema</span>
-                                            <img class="icon breakdownTabs-toggle" src="icons/triangle-down-24 (1).svg">
-
+                                            <img class="icon breakdownTabs-toggle" src="icons/triangle-down-24 (1).svg"
+                                                alt="">
                                         </span>
                                     </button>
-                                    <p class="breakdownTabs-text"> Sono partito dalla documentazione e dalle pagine
+                                    <p class="breakdownTabs-text">Sono partito dalla documentazione e dalle pagine
                                         GitHub: tipografia, colori, spazi e comportamenti formano un insieme di
                                         decisioni. Ho usato Primer Brand come vocabolario per costruire la mia pagina.
                                     </p>
-
-
                                 </li>
+
                                 <li class="breakdownTabs-item" id="breakdownTabs-item-check">
                                     <button class="breakdownTabs-button" type="button">
-                                        <img class="icon" src="icons/Glyph color (2).svg"></img>
+                                        <img class="icon" src="icons/Glyph color (2).svg" alt="">
                                         <span class="breakdownTabs-title">
                                             <span class="text-size-350">Studiare il sistema</span>
-                                            <img class="icon breakdownTabs-toggle" src="icons/triangle-down-24 (1).svg">
-
+                                            <img class="icon breakdownTabs-toggle" src="icons/triangle-down-24 (1).svg"
+                                                alt="">
                                         </span>
                                     </button>
-                                    <p class="breakdownTabs-text"> Sono partito dalla documentazione e dalle pagine
+                                    <p class="breakdownTabs-text">Sono partito dalla documentazione e dalle pagine
                                         GitHub: tipografia, colori, spazi e comportamenti formano un insieme di
                                         decisioni. Ho usato Primer Brand come vocabolario per costruire la mia pagina.
                                     </p>
-
-
                                 </li>
                             </ul>
+
                         </div>
-
-
+                    </div>
                 </section>
+
             </section>
-
-
-
-
         </section>
-
     </main>
+
+    <!-- ===== FOOTER ===== -->
     <footer class="section-dark">
         <div class="section-footer">
             <div class="footer-top">
-                <a href="https://github.com/education">
-                    <img class="footer-logo" src="icons/github-mark.svg" width="32" height="32" alt="GitHub" />
+                <a href="https://github.com/education" aria-label="GitHub Education">
+                    <img class="footer-logo" src="icons/github-mark.svg" width="32" height="32" alt="">
                 </a>
                 <nav class="footer-links" aria-label="Link del footer">
                     <a href="#">GitHub Education</a>
@@ -378,7 +363,7 @@
                     <a class="footer-back" href="#top">
                         Torna all'inizio
                         <span class="icon-button">
-                            <img class="icon-arrow" src="icons/Arrow up.svg" alt="" />
+                            <img class="icon-arrow" src="icons/Arrow up.svg" alt="">
                         </span>
                     </a>
                 </nav>
@@ -389,6 +374,7 @@
             </div>
         </div>
     </footer>
+
 </body>
 
 </html>

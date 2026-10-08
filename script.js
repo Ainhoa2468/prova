@@ -70,22 +70,11 @@ const pulsanti = document.querySelectorAll('.breakdownTabs-button');
 breakdownTabs.classList.add('breakdownTabs-ready');
 
 function selezionaVoce(posizione) {
-    const eraGiaAperta = voci[posizione].classList.contains('is-selected');
-
-    // Apri/chiudi l'accordion: al massimo una voce ha is-selected
+    // Una voce è sempre scelta: togli lo stato a tutte, poi mettilo a quella ricevuta
     for (let i = 0; i < voci.length; i++) {
         voci[i].classList.remove('is-selected');
     }
-    if (!eraGiaAperta) {
-        voci[posizione].classList.add('is-selected');
-    }
-
-    // L'immagine segue sempre l'ultima voce cliccata, anche se poi la chiudi:
-    // is-image-active non viene mai tolta del tutto, solo spostata
-    for (let i = 0; i < voci.length; i++) {
-        voci[i].classList.remove('is-image-active');
-    }
-    voci[posizione].classList.add('is-image-active');
+    voci[posizione].classList.add('is-selected');
 }
 
 for (let i = 0; i < pulsanti.length; i++) {
