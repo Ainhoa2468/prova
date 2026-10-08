@@ -40,6 +40,10 @@
     .footer-bottom {
         padding: 24px;
     }
+    .meta-bar{
+        display: grid;
+    grid-template-columns: repeat(4fr, 300px);
+    }
 }
 
 * {
