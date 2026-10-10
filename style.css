@@ -320,12 +320,10 @@ body {
 .all-topics {
     display: flex;
     flex-direction: column;
-        gap: 40px;
+    gap: 40px;
 }
 
-.all-topics .linee+.linee {
-    border-top: none;
-}
+
 
 .topic-block {
     display: grid;
@@ -333,11 +331,12 @@ body {
     align-items: center;
     /* testo centrato in verticale rispetto all'immagine */
     text-align: left;
-    
 }
+
 .topic-block-image {
     width: 100%;
-    aspect-ratio: auto;       /* usa le proporzioni vere dell'immagine */
+    aspect-ratio: auto;
+    /* usa le proporzioni vere dell'immagine */
     object-fit: contain;
 }
 
@@ -345,19 +344,21 @@ body {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    /* il testo parte da 24px (telefono) fino a 100px (desktop) dal bordo */
-    
-    max-width: 388px;
-    margin-left: auto;
-    margin-right: 64px;
-    width: 100%;
+    max-width: none;   /* occupa tutta la colonna */
+    margin-right: 20px;         /* niente margini che spingono o sporgono */
+    padding: 24px  0px  24px 50px;  
 }
-
 
 .topic-block-content h3 {
     font-size: 28px;
-    font-weight: 400;         /* di default h3 e' in grassetto */
+    font-weight: 400;
+    /* di default h3 e' in grassetto */
     line-height: 1.2;
+}
+
+.topic-block-content .link-explore {
+    align-self: flex-start;
+    /* la zona cliccabile e' larga quanto il testo */
 }
 
 
@@ -366,9 +367,7 @@ body {
     border-top: 1px solid var(--color-border-muted);
     border-bottom: 1px solid var(--color-border-muted);
 }
-.topic-block-content .link-explore {
-    align-self: flex-start;   /* la zona cliccabile e' larga quanto il testo */
-}
+
 .see-more {
     font-size: small;
     display: flex;
@@ -434,7 +433,7 @@ body {
 /* ---------- CITAZIONE ---------- */
 .reflection-section {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     /* verticale 60px; ai lati: meta' dello spazio fuori dal container + 60px */
     padding: 60px max(24px, calc((100% - var(--container-width)) / 2 + 60px));
     text-align: start;
@@ -917,7 +916,6 @@ body {
 .breakdownTabs-item {
     position: relative;
     border-bottom: var(--border-width) solid var(--color-border-muted);
-    margin-left: 10px;
 }
 
 /* linea sopra la voce: piu' spessa e verde quando e' scelta */
@@ -1036,15 +1034,13 @@ body {
         position: absolute;
         inset: 0;
     }
-   
+
     .topic-block-image {
-         width: 699px;
+        width: 699px;
         height: 349px;
-        object-fit: cover; 
-        
+        object-fit: cover;
     }
 }
-
 
 
 /* ---------- FOOTER ---------- */
@@ -1212,17 +1208,15 @@ body {
 
     /* sitemap / highlights / prototype: immagine sopra, testo sotto */
     .topic-block {
-      grid-template-columns: 1fr;
+        grid-template-columns: 1fr;
     }
 
     .topic-block-image {
-         order: -1; 
+        order: -1;
     }
 
     .topic-block-content {
-
-
-          padding: 24px;
+        padding: 24px;
     }
 
     /* animation */

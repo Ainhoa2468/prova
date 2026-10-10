@@ -35,7 +35,7 @@
                     <nav id="navigation-panel" class="navigation-panel" popover="auto"
                         aria-label="Capitoli della storia">
                         <ul class="navigation-list">
-                            <li><a href="#concept"><span>Concept</span></a></li>
+                            <li><a href="#concept" ><span>Concept</span></a></li>
                             <li><a href="#sitemap"><span>Sitemap</span></a></li>
                             <li><a href="#assets"><span>Assets</span></a></li>
                             <li><a href="#prototype"><span>Prototipi</span></a></li>
@@ -65,8 +65,10 @@
                     Each image captures small details, fleeting moments, and familiar scenes worth remembering.
                 </p>
                 <div class="button-group">
-                    <a class="button button-primary" href="#storia">Explore the project</a>
-                    <a class="button button-secondary" href="#elaborati">View prototypes</a>
+                    <!-- "Explore the project": si comincia a leggere dal Concept -->
+                    <a class="button button-primary" href="https://www.figma.com/deck/owaWW2Wz688gtguTqOyfgG">Explore the project</a>
+                    <!-- "View prototypes": porta al capitolo Prototype -->
+                    <a class="button button-secondary" href="https://www.figma.com/proto/2Rqiy6cRqDsdALJj04kRfS/Daily-View?node-id=965-6661&t=DZluuKI9IDh6viyP-1&scaling=scale-down&content-scaling=fixed&page-id=965%3A6660&starting-point-node-id=965%3A6661">View prototypes</a>
                 </div>
                 <img class="hero-image" src="assets/images/01 Free Macbook Pro Mockup On Sofa copia.jpg"
                     alt="Screenshot desktop della home">
@@ -93,8 +95,8 @@
             </div>
 
             <!-- ===== CONCEPT ===== -->
-            <div class="hero-content container">
-                <p class="eyebrow" id="concept">Concept
+            <div class="hero-content container"  id="concept">
+                <p class="eyebrow">Concept
                     <svg class="eyebrow-cursor" height="10" viewBox="0 0 8 10" fill="none"
                         xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <rect width="8" height="10" fill="#5FED83" />
@@ -135,33 +137,37 @@
                         <h3>Style and design choices</h3>
                         <p>A <strong>minimalist</strong> layout with few graphic elements,
                             so the photographs are always the center of attention.</p>
-                        </p>
                     </div>
                 </div>
 
-                <!-- ===== SITEMAP / HIGHLIGHTS / PROTOTYPE ===== -->
+                <!-- ===== SITEMAP / HIGHLIGHTS / PROTOTYPE =====
+                     L'id e' sul blocco intero (immagine + testo): cosi' il menu porta in cima
+                     alla finestra l'inizio del capitolo, che sul telefono e' l'immagine. -->
                 <section class="all-topics">
 
-                    <section class="linee">
-                        <section class="container topic-block section-dark">
-                            <div class="topic-block-content" id="sitemap">
+                    <section class="linee" id="sitemap">
+                        <section class="container topic-block section-dark" >
+                            <div class="topic-block-content">
                                 <h3>Sitemap</h3>
                                 <p>Capire il progetto e scegliere come proseguire.</p>
-                                <a class="button link-explore" href="#">Explore Sitemap
+                                <a class="button link-explore" href="assets/images/sitemap-daily-view.png"
+                                    target="_blank" rel="noopener">Explore Sitemap
                                     <img class="chevron" src="icons/chevron-right (1).png" alt=""></a>
                             </div>
                             <img class="topic-block-image"
                                 src="assets/images/sitemap-daily-view.png"
-                                alt="Anteprima sitemap del progetto" > 
+                                alt="Anteprima sitemap del progetto">
                         </section>
                     </section>
 
                     <section class="linee">
-                        <section class="container topic-block section-dark">
-                            <div class="topic-block-content" id="highlights">
+                        <section class="container topic-block section-dark" id="highlights">
+                            <div class="topic-block-content">
                                 <h3>Highlights</h3>
                                 <p>Leggere il metodo, i termini e le loro relazioni.</p>
-                                <a class="button link-explore" href="#">Explore Highlights
+                                <a class="button link-explore"
+                                    href="assets/images/047ea48231bd200748b11a43c0e0e6e723ae79f8.jpeg"
+                                    target="_blank" rel="noopener">Explore Highlights
                                     <img class="chevron" src="icons/chevron-right (1).png" alt=""></a>
                             </div>
                             <img class="topic-block-image"
@@ -171,11 +177,13 @@
                     </section>
 
                     <section class="linee">
-                        <section class="container topic-block section-dark">
-                            <div class="topic-block-content" id="prototype">
+                        <section class="container topic-block section-dark" id="prototype">
+                            <div class="topic-block-content">
                                 <h3>Prototype</h3>
                                 <p>Capire il progetto e scegliere come proseguire.</p>
-                                <a class="button link-explore" href="#">Explore Prototype
+                                <a class="button link-explore"
+                                    href="assets/images/047ea48231bd200748b11a43c0e0e6e723ae79f8.jpeg"
+                                    target="_blank" rel="noopener">Explore Prototype
                                     <img class="chevron" src="icons/chevron-right (1).png" alt=""></a>
                             </div>
                             <img class="topic-block-image"
@@ -193,8 +201,10 @@
                     <h4 class="heading heading-size-1">Entra nel progetto</h4>
                     <p>Esplora il design e ritrova nel sito gli elaborati raccontati in questa storia.</p>
                     <div class="button-group">
-                        <a class="button button-primary" href="#storia">leggi la storia</a>
-                        <a class="button button-secondary" href="#elaborati">esplora gli elaborati</a>
+                        <!-- "leggi la storia": si comincia dal Concept -->
+                        <a class="button button-primary" href="#concept">leggi la storia</a>
+                        <!-- "esplora gli elaborati": porta al capitolo Prototype -->
+                        <a class="button button-secondary" href="#prototype">esplora gli elaborati</a>
                     </div>
                 </div>
             </section>
@@ -255,7 +265,8 @@
                         <p>GitHub provides us with a platform to amplify the critical needs of forcibly displaced
                             persons and attract support from donors, volunteers, and partners, while also tapping into
                             skills and resources of an incredible developer community.</p>
-                        <a class="button link-explore" href="#">Explore Sitemap
+                        <!-- porta al capitolo Sitemap della pagina -->
+                        <a class="button link-explore" href="#sitemap">Explore Sitemap
                             <img class="chevron" src="icons/chevron-right (1).png" alt=""></a>
                     </div>
                     <div class="reflection-author">
@@ -358,8 +369,10 @@
                     <img class="footer-logo" src="icons/github-mark.svg" width="32" height="32" alt="">
                 </a>
                 <nav class="footer-links" aria-label="Link del footer">
-                    <a href="#">GitHub Education</a>
-                    <a href="#">File Figma</a>
+                    <a href="https://github.com/education">GitHub Education</a>
+                    <!-- File Figma: quando hai l'indirizzo di condivisione, togli i commenti e incollalo nell'href
+                    <a href="INDIRIZZO-DEL-FILE-FIGMA">File Figma</a>
+                    -->
                     <a class="footer-back" href="#top">
                         Torna all'inizio
                         <span class="icon-button">
