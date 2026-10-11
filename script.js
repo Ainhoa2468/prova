@@ -35,18 +35,17 @@ if (supportsNavigation) {
   navigationButton.hidden = true;
 }
 
-// Chiudiamo il popover se clicchiamo fuori (ad eccezione di alcuni casi) e lasciamo al link HTML la navigazione al capitolo
+// Chiudiamo il popover se clicchiamo un link del menu e lasciamo al link HTML la navigazione al capitolo
 navigationPanel.addEventListener('click', function (event) {
   const link = event.target.closest('a[href^="#"]');
   if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   const target = document.getElementById(link.hash.slice(1));
   if (!target) return;
   if (supportsNavigation && navigationPanel.matches(':popover-open')) navigationPanel.hidePopover();
-  // Il link continua ad aggiornare il frammento e a scorrere con il comportamento HTML.
 });
-document.querySelector('.skip-link').addEventListener('click', function () {
-  document.querySelector('#top').focus();
-});
+
+
+
 
 // Bonus accessibilità: se cambia il breakpoint, manteniamo il focus dove serve
 desktopMedia.addEventListener('change', function () {
@@ -55,9 +54,17 @@ desktopMedia.addEventListener('change', function () {
   const focusInNavigation = navigationPanel.contains(focused);
   const focusOnButton = focused === navigationButton;
   updateNavigationLayout();
-  if (desktopMedia.matches && focusInNavigation) focused.focus();
-  else if (desktopMedia.matches && focusOnButton) navigationPanel.querySelector('a').focus();
-  else if (!desktopMedia.matches && focusInNavigation) navigationButton.focus();
+
+  if (desktopMedia.matches && focusInNavigation) {
+    focused.focus();
+  } else if (desktopMedia.matches && focusOnButton) {
+    const primoLink = navigationPanel.querySelector('a');
+    if (primoLink) {
+      primoLink.focus();
+    }
+  } else if (!desktopMedia.matches && focusInNavigation) {
+    navigationButton.focus();
+  }
 });
 
 
@@ -72,10 +79,8 @@ breakdownTabs.classList.add('breakdownTabs-ready');
 function selezionaVoce(posizione) {
     for (let i = 0; i < voci.length; i++) {
         if (i === posizione) {
-            // è la voce cliccata: la seleziono
             voci[i].classList.add('is-selected');
         } else {
-            // tutte le altre: le deseleziono
             voci[i].classList.remove('is-selected');
         }
     }
@@ -86,4 +91,3 @@ for (let i = 0; i < pulsanti.length; i++) {
         selezionaVoce(i);
     });
 }
-

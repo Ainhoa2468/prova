@@ -866,7 +866,14 @@ body {
     outline: var(--focus-outline-width) solid var(--color-focus);
     outline-offset: var(--focus-outline-offset);
 }
+main:focus {
+    outline: none;
+}
 
+main:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+}
 
 /* ---------- SCHEDE (breakdownTabs) ----------
    Una sola classe di stato, is-selected, decide testo, immagine,
@@ -940,13 +947,16 @@ body {
     border: 0;
     background: none;
     font: inherit;
-    color: inherit;
+   color: var(--color-muted); 
     width: 100%;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     padding: var(--breakdownTabs-button-padding);
     gap: var(--breakdownTabs-button-gap);
+}
+.breakdownTabs-item.is-selected  .breakdownTabs-button  {
+    color: var(--color-white);
 }
 
 .breakdownTabs-title {
@@ -959,7 +969,12 @@ body {
 .breakdownTabs-text {
     padding-block-start: var(--breakdownTabs-text-offset);
     margin-bottom: 20px;
+    color: var(--color-muted);
    
+}
+.breakdownTabs-item.is-selected .breakdownTabs-button,
+.breakdownTabs-item.is-selected .breakdownTabs-text {
+    color: var(--color-white);
 }
 
 /* con JS attivo: sul telefono si legge solo il testo della voce scelta */
@@ -1141,12 +1156,7 @@ body {
 
 
 
-@media (max-width: 1100px) {
-    .meta-bar {
-        grid-template-columns: repeat(2, 1fr);
-        justify-content: stretch;
-    }
-}
+
 
 /* ---- sotto 800px: le griglie a colonne passano a 1 colonna ---- */
 @media (max-width: 800px) {
@@ -1172,6 +1182,10 @@ body {
     }
        .topic-block-image {
         order: -1;
+    }
+        .meta-bar {
+        grid-template-columns: repeat(2, 1fr);
+        justify-content: stretch;
     }
    
 }
@@ -1258,5 +1272,10 @@ body {
     }
     .breakdownTabs-text {
         padding-left: 24px;
+    }
+
+        .meta-bar {
+        grid-template-columns: repeat(2, 1fr);
+        justify-content: stretch;
     }
 }
