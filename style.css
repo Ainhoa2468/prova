@@ -1,13 +1,4 @@
-/* =========================================================
-   style.css  -  Daily View / GitHub Student Stories
-   Ordine: reset > font > variabili > base > componenti
-           > sezioni > navigazione > schede > footer > responsive
-   Le media query sono IN FONDO: a parità di forza vince la
-   regola scritta dopo, quindi devono venire per ultime.
-   ========================================================= */
 
-
-/* ---------- RESET ---------- */
 * {
     /* azzera le regole che il browser imposta in automatico */
     box-sizing: border-box;
@@ -968,6 +959,7 @@ body {
 .breakdownTabs-text {
     padding-block-start: var(--breakdownTabs-text-offset);
     margin-bottom: 20px;
+   
 }
 
 /* con JS attivo: sul telefono si legge solo il testo della voce scelta */
@@ -1181,6 +1173,7 @@ body {
        .topic-block-image {
         order: -1;
     }
+   
 }
 
 /* ---- sotto 640px: telefono ---- */
@@ -1262,5 +1255,8 @@ body {
 
     .footer-bottom {
         padding: 24px;
+    }
+    .breakdownTabs-text {
+        padding-left: 24px;
     }
 }

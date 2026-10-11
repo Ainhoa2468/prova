@@ -70,11 +70,15 @@ const pulsanti = document.querySelectorAll('.breakdownTabs-button');
 breakdownTabs.classList.add('breakdownTabs-ready');
 
 function selezionaVoce(posizione) {
-    // Una voce è sempre scelta: togli lo stato a tutte, poi mettilo a quella ricevuta
     for (let i = 0; i < voci.length; i++) {
-        voci[i].classList.remove('is-selected');
+        if (i === posizione) {
+            // è la voce cliccata: la seleziono
+            voci[i].classList.add('is-selected');
+        } else {
+            // tutte le altre: le deseleziono
+            voci[i].classList.remove('is-selected');
+        }
     }
-    voci[posizione].classList.add('is-selected');
 }
 
 for (let i = 0; i < pulsanti.length; i++) {
@@ -82,3 +86,4 @@ for (let i = 0; i < pulsanti.length; i++) {
         selezionaVoce(i);
     });
 }
+
