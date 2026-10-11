@@ -1147,11 +1147,8 @@ body {
 }
 
 
-/* =========================================================
-   RESPONSIVE  (sempre in fondo al file)
-   ========================================================= */
 
-/* ---- sotto 1100px: la meta-bar passa a 2 colonne ---- */
+
 @media (max-width: 1100px) {
     .meta-bar {
         grid-template-columns: repeat(2, 1fr);
@@ -1177,6 +1174,12 @@ body {
     .group-assets-linee {
         border-right: none;
         border-bottom: 1px solid var(--color-border-muted);
+    }
+    .topic-block{
+        grid-template-columns: 1fr;
+    }
+       .topic-block-image {
+        order: -1;
     }
 }
 
