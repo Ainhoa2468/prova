@@ -73,17 +73,35 @@ desktopMedia.addEventListener('change', function () {
 const breakdownTabs = document.querySelector('.breakdownTabs');
 const voci = document.querySelectorAll('.breakdownTabs-item');
 const pulsanti = document.querySelectorAll('.breakdownTabs-button');
+const tabsDesktop = window.matchMedia('(min-width: 1000px)');
 
 breakdownTabs.classList.add('breakdownTabs-ready');
 
+// Aggiorna aria-expanded in base allo stato reale delle voci
+function aggiornaAria() {
+    for (let i = 0; i < voci.length; i++) {
+        const aperta = voci[i].classList.contains('is-selected');
+        pulsanti[i].setAttribute('aria-expanded', aperta);
+    }
+}
+
 function selezionaVoce(posizione) {
+    const giaAperta = voci[posizione].classList.contains('is-selected');
+    // Su mobile (accordion) si può chiudere; su desktop una voce resta sempre scelta
+    const puoiChiudere = !tabsDesktop.matches;
+
     for (let i = 0; i < voci.length; i++) {
         if (i === posizione) {
-            voci[i].classList.add('is-selected');
+            if (giaAperta && puoiChiudere) {
+                voci[i].classList.remove('is-selected');
+            } else {
+                voci[i].classList.add('is-selected');
+            }
         } else {
             voci[i].classList.remove('is-selected');
         }
     }
+    aggiornaAria();
 }
 
 for (let i = 0; i < pulsanti.length; i++) {
@@ -91,3 +109,12 @@ for (let i = 0; i < pulsanti.length; i++) {
         selezionaVoce(i);
     });
 }
+
+// Se si passa a desktop con tutto chiuso, riapri la prima voce
+tabsDesktop.addEventListener('change', function () {
+    if (tabsDesktop.matches && !document.querySelector('.breakdownTabs-item.is-selected')) {
+        selezionaVoce(0);
+    }
+});
+
+aggiornaAria();
