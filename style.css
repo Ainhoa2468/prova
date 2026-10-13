@@ -1319,7 +1319,7 @@ main:focus-visible {
 /* il clic sul video mette in pausa */
 .video-player {
     width: 100%;
-    margin-top: 12px;
+    
     border-radius: 12px;
     object-fit: cover;
 
