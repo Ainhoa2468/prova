@@ -336,7 +336,7 @@ body {
     gap: 16px;
     max-width: none;
     /* occupa tutta la colonna */
-    margin-right: 20px;
+    margin-right: 40px;
     /* niente margini che spingono o sporgono */
     padding: 24px 0px 24px 50px;
 }
@@ -1281,6 +1281,7 @@ main:focus-visible {
         grid-template-columns: repeat(2, 1fr);
 
     }
+    
 }
 
 /* nascosto alla vista, ma presente per tastiera e screen reader */
