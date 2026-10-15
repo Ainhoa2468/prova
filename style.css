@@ -963,14 +963,18 @@ main:focus-visible {
     gap: var(--breakdownTabs-button-gap);
 }
 
-.breakdownTabs-item.is-selected .breakdownTabs-button {
+.breakdownTabs-button {
+    border: 0;
+    background: none;
+    font: inherit;
     color: var(--color-white);
-}
-
-@media (max-width: 999px) {
-    .breakdownTabs-button {
-        color: var(--color-white);
-    }
+    /* era var(--color-muted) */
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--breakdownTabs-button-padding);
+    gap: var(--breakdownTabs-button-gap);
 }
 
 .breakdownTabs-title {
@@ -981,13 +985,14 @@ main:focus-visible {
 
 
 }
+
 .breakdownTabs-text {
     padding-block-start: var(--breakdownTabs-text-offset);
     margin-bottom: 20px;
     color: var(--color-muted);
 }
 
-.breakdownTabs.is-collapsed .breakdownTabs-text { 
+.breakdownTabs.is-collapsed .breakdownTabs-text {
     display: none;
 }
 
@@ -1076,6 +1081,10 @@ main:focus-visible {
         max-height: 349px;
     }
 
+    /* desktop: le voci non scelte hanno il titolo grigio */
+    .breakdownTabs-item:not(.is-selected) .breakdownTabs-button {
+        color: var(--color-muted);
+    }
 }
 
 
