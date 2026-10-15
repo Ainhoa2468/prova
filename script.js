@@ -68,6 +68,7 @@ desktopMedia.addEventListener('change', function () {
 });
 
 
+
 // --- Componente breakdownTabs ---
 
 const breakdownTabs = document.querySelector('.breakdownTabs');
@@ -77,30 +78,36 @@ const tabsDesktop = window.matchMedia('(min-width: 1000px)');
 
 breakdownTabs.classList.add('breakdownTabs-ready');
 
-// Aggiorna aria-expanded in base allo stato reale delle voci
+// una voce è "aperta" se ha is-selected e il componente non è chiuso
 function aggiornaAria() {
+    const chiuso = breakdownTabs.classList.contains('is-collapsed');
     for (let i = 0; i < voci.length; i++) {
-        const aperta = voci[i].classList.contains('is-selected');
+        const aperta = voci[i].classList.contains('is-selected') && !chiuso;
         pulsanti[i].setAttribute('aria-expanded', aperta);
     }
 }
 
 function selezionaVoce(posizione) {
-    const giaAperta = voci[posizione].classList.contains('is-selected');
-    // Su mobile (accordion) si può chiudere; su desktop una voce resta sempre scelta
+    const giaScelta = voci[posizione].classList.contains('is-selected');
+    // sotto i 1000px si può chiudere; da 1000px una voce resta sempre aperta
     const puoiChiudere = !tabsDesktop.matches;
 
+    if (giaScelta && puoiChiudere) {
+        // secondo clic sulla stessa voce: apro/chiudo il testo
+        breakdownTabs.classList.toggle('is-collapsed');
+    } else {
+        breakdownTabs.classList.remove('is-collapsed');
+    }
+
+    // is-selected resta sempre sull'ultima voce cliccata: l'immagine non sparisce
     for (let i = 0; i < voci.length; i++) {
         if (i === posizione) {
-            if (giaAperta && puoiChiudere) {
-                voci[i].classList.remove('is-selected');
-            } else {
-                voci[i].classList.add('is-selected');
-            }
+            voci[i].classList.add('is-selected');
         } else {
             voci[i].classList.remove('is-selected');
         }
     }
+
     aggiornaAria();
 }
 
@@ -110,13 +117,12 @@ for (let i = 0; i < pulsanti.length; i++) {
     });
 }
 
-// Se si passa a desktop con tutto chiuso, riapri la prima voce
+// passando a desktop si riapre tutto: is-collapsed non serve più
 tabsDesktop.addEventListener('change', function () {
-    if (tabsDesktop.matches && !document.querySelector('.breakdownTabs-item.is-selected')) {
-        selezionaVoce(0);
+    if (tabsDesktop.matches) {
+        breakdownTabs.classList.remove('is-collapsed');
+        aggiornaAria();
     }
 });
 
 aggiornaAria();
-
-   

@@ -403,13 +403,7 @@ body {
 
 
 /* ---------- ANIMATION (testo + immagine) ---------- */
-.animation-content {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    align-items: center;
-    align-content: start;
 
-}
 
 .scritta-content-animation {
     display: flex;
@@ -419,6 +413,7 @@ body {
     gap: 8px;
     margin-left: 40px;
     margin-right: 40px;
+    padding-top: 40px;
 
 }
 
@@ -473,6 +468,7 @@ body {
 .finish-section {
     padding: 64px;
     position: relative;
+    color: var(--color-white);
     /* la linea sotto e' disegnata da ::after e esce dal container */
 }
 
@@ -845,6 +841,14 @@ body {
         outline: var(--focus-outline-width) solid var(--color-focus);
         outline-offset: var(--focus-outline-offset);
     }
+
+    .animation-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        align-items: center;
+        align-content: start;
+
+    }
 }
 
 .skip-link {
@@ -963,22 +967,43 @@ main:focus-visible {
     color: var(--color-white);
 }
 
+@media (max-width: 999px) {
+    .breakdownTabs-button {
+        color: var(--color-white);
+    }
+}
+
 .breakdownTabs-title {
     display: flex;
     justify-content: space-between;
     align-items: center;
     width: 100%;
-}
 
+
+}
 .breakdownTabs-text {
     padding-block-start: var(--breakdownTabs-text-offset);
     margin-bottom: 20px;
     color: var(--color-muted);
+}
 
+.breakdownTabs.is-collapsed .breakdownTabs-text { 
+    display: none;
+}
+
+/* tutto chiuso: triangolo e linea tornano "a riposo" */
+.breakdownTabs.is-collapsed .breakdownTabs-item.is-selected .breakdownTabs-toggle {
+    transform: none;
+}
+
+.breakdownTabs.is-collapsed .breakdownTabs-item.is-selected::before {
+    background: var(--color-border-muted);
+    transform: none;
 }
 
 .breakdownTabs-item.is-selected .breakdownTabs-text {
     color: var(--color-muted);
+    padding-bottom: 20px;
 }
 
 /* con JS attivo: sul telefono si legge solo il testo della voce scelta */
@@ -1190,6 +1215,12 @@ main:focus-visible {
         order: -1;
     }
 
+    .animation-content {
+
+        padding: 40px;
+
+    }
+
 }
 
 /* ---- sotto 640px: telefono ---- */
@@ -1282,20 +1313,48 @@ main:focus-visible {
         justify-content: space-evenly;
     }
 
+    .animation-content {
+
+        padding: 40px;
+
+    }
+
+
+
+
 }
 
-@media(max-width: 375px){
-    .meta-bar{
-        grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+@media(max-width: 375px) {
+    .meta-bar {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     }
 
 }
 
 /* nascosto alla vista, ma presente per tastiera e screen reader */
+.video-figure {
+    width: 100%;
+}
+
+.video-box {
+    --video-pad: 40px;
+    position: relative;
+    padding: var(--video-pad);
+}
+
+.video-player {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+    object-fit: cover;
+    cursor: pointer;
+}
+
 .video-toggle {
     position: absolute;
-    right: 12px;
-    bottom: 12px;
+    right: calc(var(--video-pad) + 12px);
+    bottom: calc(var(--video-pad) + 12px);
     padding: 0.5em 1em;
     font-family: var(--font-body);
     font-size: var(--text-100-font-size);
@@ -1305,35 +1364,20 @@ main:focus-visible {
     border: 1px solid var(--color-border-muted);
     border-radius: var(--border-radius);
     cursor: pointer;
-
-    /* tecnica "visually hidden": non usare display:none o hidden */
-    clip-path: inset(50%);
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    white-space: nowrap;
 }
 
-/* con Tab il pulsante compare */
+.video-toggle:hover {
+    background: color-mix(in srgb, var(--color-grey), #fff 6%);
+}
+
 .video-toggle:focus-visible {
-    clip-path: none;
-    width: auto;
-    height: auto;
-    overflow: visible;
     outline: var(--focus-outline-width) solid var(--color-focus);
     outline-offset: var(--focus-outline-offset);
 }
 
-/* il clic sul video mette in pausa */
-.video-player {
-    width: 100%;
-
-    border-radius: 12px;
-    object-fit: cover;
-
-
-}
-
-.video-box {
-    padding: 40px;
+.video-caption {
+    padding: 0 var(--video-pad, 40px) 24px;
+    font-size: var(--text-100-font-size);
+    color: var(--color-muted);
+    text-align: left;
 }
