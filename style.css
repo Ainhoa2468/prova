@@ -1076,10 +1076,7 @@ main:focus-visible {
         inset: 0;
     }
 
-    .topic-block-image {
-        width: 100%;
-        max-height: 349px;
-    }
+   
 
     /* desktop: le voci non scelte hanno il titolo grigio */
     .breakdownTabs-item:not(.is-selected) .breakdownTabs-button {
@@ -1389,4 +1386,9 @@ main:focus-visible {
     font-size: var(--text-100-font-size);
     color: var(--color-muted);
     text-align: left;
+}
+.section-research{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
